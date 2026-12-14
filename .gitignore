@@ -1,0 +1,18 @@
+node_modules/
+client/node_modules/
+client/dist/
+.env
+tracker.db
+.DS_Store
+uploads/
+# SQLite side files and any other local databases
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+# local env variants
+.env.*
+!env.example
+# logs
+*.log
+npm-debug.log*

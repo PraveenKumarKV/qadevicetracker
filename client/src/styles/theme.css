@@ -1,0 +1,48 @@
+/*
+  THEME: change the look of the whole app from this one file.
+  Colors, fonts, corner radii and spacing are all variables.
+*/
+:root {
+  /* Colors */
+  --ink: #101b24;
+  --slate: #5b6b78;
+  --paper: #f3f6f8;
+  --surface: #ffffff;
+  --mist: #e9eef1;
+  --steel: #cfd6dc;
+  --steel-soft: #e1e7eb;
+
+  --signal: #2447d6; /* buttons and links */
+  --signal-deep: #1b38ad;
+  --signal-tint: #e8edfc;
+
+  --led-free: #17a468; /* device is on the rack */
+  --led-free-tint: #e1f4ec;
+  --led-busy: #d9820f; /* device is with someone */
+  --led-busy-tint: #fcefd9;
+  --danger: #c0392b;
+  --danger-tint: #fbe9e6;
+
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Corners */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  /* Spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  /* Layout */
+  --page-width: 1180px;
+  --shadow-float: 0 18px 40px -18px rgba(16, 27, 36, 0.45);
+}

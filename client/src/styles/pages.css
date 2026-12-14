@@ -1,0 +1,598 @@
+.page {
+  overflow-x: clip;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--s6) var(--s5) var(--s7);
+}
+
+.splash {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: var(--slate);
+}
+
+/* ---------- Home ---------- */
+.rack-head {
+  margin-bottom: var(--s4);
+}
+
+.rack-head p {
+  margin-top: var(--s2);
+  max-width: 56ch;
+  color: var(--slate);
+}
+
+.rack-count {
+  margin-top: var(--s5);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.toolbar .input {
+  max-width: 280px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--s5);
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 80px;
+}
+
+/* ---------- Device page ---------- */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+  color: var(--slate);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Round arrow button in front of "Back to devices"; the whole link is clickable */
+.back-icon {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--steel);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.back:hover .back-icon {
+  border-color: var(--signal);
+  color: var(--signal);
+  transform: translateX(-2px);
+}
+
+.device-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s5);
+}
+
+.device-hero .status-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--s2);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--s4);
+  margin: 0;
+}
+
+.specs dt {
+  color: var(--slate);
+  font-size: 13px;
+}
+
+.specs dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+.specs .not-set {
+  color: var(--steel);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s5);
+}
+
+/* ---------- History ---------- */
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: var(--s4);
+}
+
+.history-card h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+/* ---------- Admin ---------- */
+.admin-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-bottom: var(--s5);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--s4);
+}
+
+.form-grid .wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Login ---------- */
+.login {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+
+.login-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--s7);
+  background: var(--ink);
+  color: #fff;
+}
+
+.login-side h1 {
+  max-width: 14ch;
+  font-size: 3.2rem;
+}
+
+.login-side p {
+  max-width: 40ch;
+  margin-top: var(--s4);
+  color: #b4c2cc;
+  font-size: 1.05rem;
+}
+
+.login-rack {
+  display: grid;
+  gap: var(--s2);
+  max-width: 320px;
+  margin-top: var(--s6);
+}
+
+.login-unit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 var(--s3);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: #b4c2cc;
+  font-size: 13px;
+}
+
+.login-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s6);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.login-card h2 {
+  margin-bottom: var(--s2);
+}
+
+.login-card > p {
+  margin-bottom: var(--s5);
+  color: var(--slate);
+}
+
+.divider {
+  margin: var(--s5) 0;
+  color: var(--slate);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    position: static;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .login {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .login-side {
+    padding: var(--s6) var(--s5);
+  }
+
+  .login-side h1 {
+    font-size: 2.2rem;
+  }
+
+  .login-rack {
+    display: none;
+  }
+
+  .page {
+    padding: var(--s5) var(--s4) var(--s6);
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sign in / Register switch and the small helpers on the login card */
+.login-tabs {
+  display: flex;
+  margin-bottom: var(--s5);
+}
+
+.login-tabs button {
+  flex: 1;
+}
+
+.login-switch {
+  margin-top: var(--s4);
+  color: var(--slate);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Rack at a glance (home page metrics) ---------- */
+/* One slim strip with five cells, so the locker wall stays near the top of the page. */
+.metrics {
+  margin-bottom: var(--s4);
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--steel);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px var(--s4) 10px calc(var(--s4) + 2px);
+  border: 0;
+  border-left: 1px solid var(--steel-soft);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.metric:first-child {
+  border-left: 0;
+}
+
+/* Coloured marker on the left of each cell */
+.metric::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--steel);
+}
+
+.metric-free::before {
+  background: var(--led-free);
+}
+
+.metric-busy::before {
+  background: var(--led-busy);
+}
+
+.metric-alert::before {
+  background: var(--danger);
+}
+
+.metric:hover {
+  background: #f5f7fa;
+}
+
+.metric:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
+.metric-active {
+  background: #eef2ff;
+  box-shadow: inset 0 -2px 0 var(--signal);
+}
+
+.metric-active:hover {
+  background: #e6ecff;
+}
+
+.metric-label {
+  overflow: hidden;
+  color: var(--slate);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-alert .metric-value {
+  color: var(--danger);
+}
+
+.metric-detail {
+  overflow: hidden;
+  color: var(--slate);
+  font-size: 11.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Shown only when a kind of device is running out */
+.metric-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--s2);
+  padding: 6px var(--s3);
+  border: 1px solid #f0c7a0;
+  border-radius: var(--r-md);
+  background: var(--led-busy-tint);
+  color: #7a4704;
+  font-size: 13px;
+}
+
+.metric-banner-icon {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  place-items: center;
+  border-radius: 50%;
+  background: #c07208;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.metric-banner-sep {
+  color: #c9a27a;
+}
+
+/* Gathering dust, under Recent handovers */
+.side {
+  display: grid;
+  gap: var(--s4);
+}
+
+.dust-panel {
+  padding: var(--s4) var(--s5);
+}
+
+.dust-panel .panel-head {
+  margin-bottom: var(--s2);
+}
+
+.dust-panel .panel-head h2 {
+  font-size: 1.05rem;
+}
+
+.dust-ok {
+  color: var(--slate);
+  font-size: 14px;
+}
+
+.dust-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.dust-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 6px 0;
+  border-top: 1px solid var(--steel-soft);
+}
+
+.dust-list li:first-child {
+  border-top: 0;
+}
+
+.dust-list li > span {
+  color: var(--slate);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Sort menu beside the search box, and the note shown when a tile filters the wall */
+.sort-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-left: auto;
+  color: var(--slate);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Our own arrow, so it sits 12px in from the right edge in every browser */
+.toolbar .sort-select .input {
+  width: auto;
+  min-width: 170px;
+  padding-right: 40px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235b6b78' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+.filter-note {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: calc(var(--s2) * -1) 0 var(--s4);
+  color: var(--slate);
+  font-size: 14px;
+}
+
+.filter-note b {
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .metric-detail {
+    display: none;
+  }
+
+  /* No room for the detail line, so let the label wrap instead of cutting it off */
+  .metric-label {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric {
+    border-top: 1px solid var(--steel-soft);
+    border-left: 0;
+  }
+
+  .metric:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .metric:nth-child(even) {
+    border-left: 1px solid var(--steel-soft);
+  }
+
+  /* The fifth cell takes the whole last row */
+  .metric:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar .input {
+    max-width: none;
+  }
+
+  .toolbar input[type='search'] {
+    flex: 1 1 100%;
+  }
+
+  .sort-select {
+    flex: 1 1 100%;
+  }
+
+  .toolbar .sort-select .input {
+    flex: 1;
+  }
+
+  .sort-select {
+    margin-left: 0;
+  }
+}
+
+/* Google's Continue button: centred, as wide as the fields above it */
+.google-slot {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}

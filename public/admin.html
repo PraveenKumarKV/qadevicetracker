@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin: devices</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f5f6f8; }
+    .box { background: white; border-radius: 8px; padding: 20px; max-width: 760px; box-shadow: 0 1px 3px rgba(0,0,0,.15); margin-bottom: 20px; }
+    input { padding: 6px; margin: 4px 6px 4px 0; }
+    .row { padding: 8px 0; border-bottom: 1px solid #eee; }
+    .archived { color: #999; }
+    button { padding: 4px 10px; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <a href="/">&larr; All devices</a>
+  <div class="box">
+    <h3>Add a device</h3>
+    <input id="name" placeholder="Device name (required)">
+    <input id="os" placeholder="OS version">
+    <input id="storage" placeholder="Storage">
+    <input id="ram" placeholder="RAM">
+    <input id="chipset" placeholder="Chipset">
+    <input id="notes" placeholder="Notes">
+    <button onclick="add()">Add</button>
+  </div>
+  <div class="box"><h3>All devices</h3><div id="list">Loading...</div></div>
+
+  <script>
+    async function call(method, url, body) {
+      const r = await fetch(url, {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const data = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error(data.error || 'Something went wrong');
+      return data;
+    }
+
+    async function load() {
+      try {
+        const devices = await call('GET', '/api/admin/devices');
+        document.getElementById('list').innerHTML = devices.map(function (d) {
+          const info = [d.os_version, d.storage, d.ram, d.chipset].filter(Boolean).join(', ');
+          const btn = d.archived
+            ? '<button onclick="restore(' + d.id + ')">Restore</button>'
+            : '<button onclick="archive(' + d.id + ')">Archive</button>';
+          return '<div class="row ' + (d.archived ? 'archived' : '') + '"><b>' + d.name + '</b> ' + info + (d.archived ? ' (archived)' : '') + btn + '</div>';
+        }).join('');
+      } catch (e) {
+        document.getElementById('list').textContent = 'Admins only. Sign in as an admin on the home page.';
+      }
+    }
+
+    async function add() {
+      try {
+        await call('POST', '/api/admin/devices', {
+          name: document.getElementById('name').value,
+          os_version: document.getElementById('os').value,
+          storage: document.getElementById('storage').value,
+          ram: document.getElementById('ram').value,
+          chipset: document.getElementById('chipset').value,
+          notes: document.getElementById('notes').value,
+        });
+        ['name', 'os', 'storage', 'ram', 'chipset', 'notes'].forEach(function (f) { document.getElementById(f).value = ''; });
+        load();
+      } catch (e) { alert(e.message); }
+    }
+    async function archive(id) {
+      if (!confirm('Archive this device? It will be hidden from the home page but kept with its history.')) return;
+      try { await call('POST', '/api/admin/devices/' + id + '/archive'); load(); } catch (e) { alert(e.message); }
+    }
+    async function restore(id) {
+      try { await call('POST', '/api/admin/devices/' + id + '/restore'); load(); } catch (e) { alert(e.message); }
+    }
+    load();
+  </script>
+</body>
+</html>

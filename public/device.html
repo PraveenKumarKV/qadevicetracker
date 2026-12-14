@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Device details</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f5f6f8; }
+    .box { background: white; border-radius: 8px; padding: 20px; max-width: 640px; box-shadow: 0 1px 3px rgba(0,0,0,.15); margin-bottom: 20px; }
+    td { padding: 4px 16px 4px 0; }
+    .free { color: #1a7f37; font-weight: bold; }
+    .busy { color: #b42318; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <a href="/">&larr; All devices</a>
+  <div class="box" id="info">Loading...</div>
+  <div class="box"><h3>Last 10 handovers</h3><div id="history"></div></div>
+
+  <script>
+    function show(v) { return v ? v : 'Not set'; }
+    async function load() {
+      const id = new URLSearchParams(location.search).get('id');
+      const r = await fetch('/api/devices/' + id);
+      if (!r.ok) { document.getElementById('info').textContent = 'Please sign in on the home page first.'; return; }
+      const data = await r.json();
+      const d = data.device;
+      const status = d.holder_name
+        ? '<span class="busy">In use by ' + d.holder_name + '</span> since ' + new Date(d.taken_at).toLocaleString()
+        : '<span class="free">Available</span>';
+      document.getElementById('info').innerHTML =
+        '<h2>' + d.name + (d.archived ? ' (archived)' : '') + '</h2><p>' + status + '</p><table>' +
+        '<tr><td>OS version</td><td>' + show(d.os_version) + '</td></tr>' +
+        '<tr><td>Storage</td><td>' + show(d.storage) + '</td></tr>' +
+        '<tr><td>RAM</td><td>' + show(d.ram) + '</td></tr>' +
+        '<tr><td>Chipset</td><td>' + show(d.chipset) + '</td></tr>' +
+        '<tr><td>Notes</td><td>' + show(d.notes) + '</td></tr></table>';
+      document.getElementById('history').innerHTML = data.history.length
+        ? data.history.map(function (h) {
+            let line;
+            if (h.type === 'checkout') line = h.to_name + ' took it (' + h.purpose + ')';
+            else if (h.type === 'return') line = h.from_name + ' returned it';
+            else line = h.from_name + ' handed it to ' + h.to_name;
+            return '<div>' + new Date(h.created_at).toLocaleString() + ': ' + line + '</div>';
+          }).join('')
+        : 'No handovers yet.';
+    }
+    load();
+  </script>
+</body>
+</html>
