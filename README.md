@@ -1,6 +1,7 @@
-# Device Rack
+# qadevicetracker
+QA Device Tracker is a tool which helps the organizations to keep track their real device assets within teams.
 
-Tracks who has which test device. Node + Express + SQLite on the server, React (Vite) on the front.
+The app is called **Device Rack**. It tracks who has which test device. Node + Express + SQLite on the server, React (Vite) on the front.
 
 ## First time
     npm install
